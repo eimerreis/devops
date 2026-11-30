@@ -24,7 +24,7 @@ The shared production-release flow covers containers. Apple/App Store distributi
 
 Require format/lint checks, type checks where applicable, automated tests, and a build. Applications declare exceptions explicitly and supply the commands.
 
-Prefer GitHub-hosted PR validation where technically supported and covered by the included allowance. When that allowance is exhausted, the owner manually selects the Mac mini for new runs through native runner configuration; v1 has no automatic billing router. Mac mini fallback is restricted to private, same-repository PRs. Fork PRs must not use the production host, including when free hosted capacity is unavailable.
+Prefer GitHub-hosted PR validation where technically supported and covered by the included allowance. Beyond it, a runner router sends new portable jobs to an idle build host or to Ubicloud ([CI runners](ci-runners.md), [ADR-0021](adr/0021-route-ci-jobs-by-included-allowance-host-load-and-ubicloud.md)). Self-hosted execution is restricted to private, same-repository PRs. Fork PRs must not use self-hosted runners or the production host, including when free hosted capacity is unavailable.
 
 Native spending-stop setup and proof that a new fallback run reports the correct required PR checks are implementation acceptance criteria. Changing a runner variable must not be assumed to reroute an existing run.
 
@@ -133,3 +133,4 @@ They are tracked in the [v1.0.0 implementation plan](implementation-plan.md) and
 - [Require a changeset on pull requests by default](adr/0018-require-a-changeset-on-pull-requests-by-default.md)
 - [Keep runtime secrets SOPS-encrypted in caller repositories](adr/0019-keep-runtime-secrets-sops-encrypted-in-caller-repositories.md)
 - [Repair dependency updates with an AI agent](adr/0020-repair-dependency-updates-with-an-ai-agent.md)
+- [Route CI jobs by included allowance, host load and Ubicloud](adr/0021-route-ci-jobs-by-included-allowance-host-load-and-ubicloud.md)
