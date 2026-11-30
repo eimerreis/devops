@@ -57,3 +57,11 @@ _Avoid_: CI secret, release secret
 **Secret recipient**:
 A host or operator allowed to decrypt a repository's runtime secrets for a given environment.
 _Avoid_: Key holder, reader
+
+**Runner class**:
+The kind of machine a job needs: `ci` for portable jobs the runner router places, `host` and `macos` for jobs bound to one machine, `dependabot` for Dependabot updates.
+_Avoid_: Runner type, runner mode
+
+**Runner router**:
+The timer-driven script that sets the `CI_RUNNER` variable of opted-in repositories from the included allowance and the build hosts' load.
+_Avoid_: Billing router, runner switch
